@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Skribble Clone - Matchmaking</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="lobby" class="panel">
+      <h1>Skribble Clone</h1>
+      <div class="row">
+        <input id="nameInput" placeholder="Il tuo nome" />
+        <input id="avatarName" placeholder="Avatar (es: Pippo)" />
+      </div>
+
+      <div class="row">
+        <label>Modalità:</label>
+        <select id="modeSelect">
+          <option value="public">Pubblica (matchmaking)</option>
+          <option value="private">Privata (crea stanza)</option>
+        </select>
+      </div>
+
+      <div id="settingsPanel" class="panel small">
+        <label>Max giocatori:
+          <input id="maxPlayers" type="number" min="2" max="12" value="4"/>
+        </label>
+        <label>Round:
+          <input id="rounds" type="number" min="1" max="20" value="3"/>
+        </label>
+        <label>Tempo (sec):
+          <input id="drawTime" type="number" min="10" max="300" value="60"/>
+        </label>
+        <label>Opzioni parola (scegli tra):
+          <select id="wordOptions">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="7">7</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="createBtn">Crea stanza privata</button>
+        <button id="joinPublicBtn">Cerca partita pubblica</button>
+        <input id="roomInput" placeholder="ID stanza da unire" />
+        <button id="joinBtn">Entra in stanza</button>
+      </div>
+
+      <div id="roomInfo" class="hidden panel small">
+        <p>Stanza: <span id="roomId"></span></p>
+        <p>Giocatori: <span id="playersList"></span></p>
+        <button id="startRoundBtn">Avvia turno</button>
+        <button id="leaveBtn">Esci</button>
+      </div>
+    </div>
+
+    <div id="game" class="hidden">
+      <div id="topbar">
+        <div id="roomLabel">Room</div>
+        <div id="infoLabel">Info</div>
+      </div>
+      <div id="main">
+        <canvas id="drawCanvas"></canvas>
+        <div id="rightPanel">
+          <div id="playersRoster" class="panel small"></div>
+          <div id="chatWrap">
+            <div id="chat"></div>
+            <div id="chatForm">
+              <input id="chatInput" placeholder="Scrivi qui..." />
+              <button id="sendGuess">Invia</button>
+            </div>
+          </div>
+          <div id="controls" class="panel small">
+            <button id="clearBtn">Pulisci</button>
+            <div>Colore: <input type="color" id="colorPicker" value="#000000"></div>
+            <div>Spessore: <input id="sizeRange" type="range" min="1" max="25" value="3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
